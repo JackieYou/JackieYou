@@ -1,0 +1,396 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* SCROLL CONTAINER */
+.container {
+  height: 100vh;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+/* SECTIONS */
+.section {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 3rem;
+  font-family: sans-serif;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(180deg, #000000 0%, #050505 100%);
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 900px;
+  padding: 0 1.5rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.hero h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 400;
+  color: #b5b5b5;
+  max-width: 650px;
+  margin: 0 auto 2.2rem auto;
+  line-height: 1.6;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* BUTTON STYLES */
+.hero-btn {
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-btn.primary {
+  background: white;
+  color: black;
+  border: 1px solid white;
+}
+
+.hero-btn.primary:hover {
+  transform: translateY(-2px);
+  background: #eaeaea;
+}
+
+.hero-btn.ghost {
+  border: 1px solid #666;
+  color: #ccc;
+}
+
+.hero-btn.ghost:hover {
+  border-color: white;
+  color: white;
+}
+
+.about {
+  background: #050505;
+  color: #eaeaea;
+}
+
+.about-wrapper {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* LEFT TEXT */
+.about-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.about-text p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #bdbdbd;
+  margin-bottom: 1rem;
+  max-width: 520px;
+}
+
+/* RIGHT CARDS */
+.about-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-card {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(4px);
+}
+
+.about-card h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 0.4rem;
+}
+
+.about-card p {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.about-card span {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* CONTACT SECTION */
+.contact {
+  background: #0a0a0a;
+}
+
+.contact-content {
+  text-align: center;
+  max-width: 600px;
+  padding: 0 1.5rem;
+}
+
+.contact h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.contact-text {
+  font-size: 1rem;
+  color: #bbbbbb;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-link {
+  font-size: 1.1rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  width: fit-content;
+  margin: 0 auto;
+  padding-bottom: 0.2rem;
+  transition: 0.3s ease;
+}
+
+.contact-link:hover {
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+
+.scroll-indicator {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  animation: bounce 1.8s infinite;
+}
+
+/* GATE OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #f4f4f6;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.overlay-title {
+  font-family: "Playfair Display", serif;
+  font-size: 4rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: #2b2b2b;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 1.0s ease forwards;
+}
+
+.overlay {
+  opacity: 1;
+  transition: opacity 1.0s ease;
+}
+
+.overlay.overlay-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.enter-button {
+  margin-top: 1rem;
+  padding: 0.9rem 2.8rem;
+
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+
+  color: #2b2b2b;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: 0.4s;
+
+  transition: all 0.35s ease;
+}
+
+
+.enter-button:hover {
+  background: #111;
+  color: #fff;
+}
+
+.container {
+  padding-top: 64px;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: 0.3s ease;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+/******************************************************************************/
+/* SAKURA PETALS (SVG) */
+.petal {
+  position: absolute;
+  top: -10vh;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  animation-name: fall;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-duration: var(--fall-duration);
+  animation-delay:var(--fall-delay);
+  animation-fill-mode: both;
+
+  will-change: transform;
+
+}
+
+/* PETAL FALL MOTION */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translateY(110vh)
+      translateX(var(--drift-x))
+      rotate(var(--drift-rot));
+    opacity: 0;
+  }
+}
+
+/* HERO ANIMATIONS */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0%   { rotate: calc(var(--tilt) * -1); }
+  50%  { rotate: var(--tilt); }
+  100% { rotate: calc(var(--tilt) * -1); }
+}
+
+
